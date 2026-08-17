@@ -4,7 +4,9 @@ title: use
 permalink: /use/
 ---
 
-
+{%- comment -%} Container names are built from the single source in _config.yml {%- endcomment -%}
+{%- assign registry = site.container_registry -%}
+{%- assign example_container = registry | append: ":" | append: site.g4_version | append: "-almalinux-10" -%}
 
 # How to use Geant4 on the JLab CUE machines (ifarm)
 
@@ -14,7 +16,7 @@ permalink: /use/
 
 A full installation of Geant4 that includes qt6, clhep and xercesc is available at Jefferson Lab on the CUE machines.
 
-To load the latest version of Geant4 (currently {{ site.latestg4 }}), use the following commands:
+To load the latest version of Geant4 (currently <b><i>{{ site.g4_version }}</i></b>), use the following commands:
 
 ```shell
 
@@ -25,7 +27,7 @@ module load geant4
 
 <div class="info">
 	We recommend to specify the Geant4 version if you want to add the commands above to your shell login file,
-    for example module load geant4/{{ site.latestg4 }}. This way you ensure that your project will work even 
+    for example module load geant4/{{ site.g4_version }}. This way you ensure that your project will work even 
 	if the default version changes.
 </div>
 
@@ -72,11 +74,9 @@ Use `module switch geant4/<version>` to change Geant4 version.
 
 The [available docker containers](https://github.com/gemc/g4install/pkgs/container/g4install) are listed below. 
 
-- {{ site.ubuntu_container }}
-- {{ site.fedora_container }}
-- {{ site.alma_container }}
-- {{ site.debian_container }}
-- {{ site.archlinux_container }}
+{% for distro in site.containers %}
+- `{{ registry }}:{{ site.g4_version }}-{{ distro }}`
+{%- endfor %}
 
 To use, we recommend mounting a work directory to the container (here we use `~/work`) to save your work through docker sessions.
 In the following examples we'll use the `almalinux` container, but the same applies to the other containers.
@@ -92,7 +92,7 @@ In the following examples we'll use the `almalinux` container, but the same appl
 
 ```
 
-docker run -it --rm -v ~/mywork:/usr/local/mywork {{ site.alma_container }} bash
+docker run -it --rm -v ~/mywork:/usr/local/mywork {{ example_container }} bash
 
 ```
 <br/>
@@ -105,7 +105,7 @@ docker run -it --rm -v ~/mywork:/usr/local/mywork {{ site.alma_container }} bash
 
 ### Graphical mode with VNC/noVNC:
 
-Set these convenience environemnt variables first:
+Set these convenience environment variables first:
 
 ```
 
@@ -120,7 +120,7 @@ Then run docker:
 
 ```
 
-docker run -it --rm -v ~/mywork:/usr/local/mywork $VPORTS $VNC_BIND $VNC_PASS $GEO_FLAGS  {{ site.alma_container }}
+docker run -it --rm -v ~/mywork:/usr/local/mywork $VPORTS $VNC_BIND $VNC_PASS $GEO_FLAGS  {{ example_container }}
 
 ```
 
@@ -128,7 +128,7 @@ After the above command, follow the instructions in the terminal to open a brows
 
 <br/>
 
-If you want to use containers with different versions of Geant4, replace {{ site.latestg4 }} with one of the supported versions. 
+If you want to use containers with different versions of Geant4, replace `{{ site.g4_version }}` in the image name with one of the supported versions. 
 
 ---
 

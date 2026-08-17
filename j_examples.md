@@ -6,7 +6,7 @@ permalink: /examples/
 
 
 
-# How to use Compile the Geant4 examples
+# How to compile the Geant4 examples
 
 ---
 

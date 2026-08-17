@@ -13,18 +13,21 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable giyou would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: home
-email: your-email@example.com
+
+title: g4home
+tagline: Jefferson Lab Geant4 Homepage
+author: Maurizio Ungaro
+email: ungaro@jlab.org
 description: >- # this means to ignore newlines until "baseurl:"
-  Geant4 @ Jefferson Lab
-baseurl: /g4home # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+  Geant4 Support @ Jefferson Lab: Installations, Support, Tutorials, and more.
+baseurl: /g4home # the subpath of your site, e.g. /blog - this is important because of the file feed.xml
+url: "https://jeffersonlab.github.io/g4home/" # the base hostname & protocol for your site, e.g. http://example.com
+
+twitter_username: maurizio_ungaro
+github_username:  maureeungaro
 
 # Build settings
 markdown: kramdown
-
 theme: minima
 plugins:
   - jekyll-feed
@@ -46,12 +49,23 @@ exclude:
    - vendor/gems/
    - vendor/ruby/
 
-# shortcuts to symbols, accessible with {{ site.symbol_name }}
-latestg4: "<b><i>11.4.0</i></b>"
-allg4: "<b><i>11.4.0 - 11.3.2</i></b>"
-supported_platforms:  "<b><i>Ubuntu 24.04 - Fedora 40 - AlmaLinux 9.4 - Debian 12 - Archlinux</i></b>"
-ubuntu_container: "ghcr.io/gemc/g4install:11.4.0-ubuntu24"
-fedora_container: "ghcr.io/gemc/g4install:11.4.0-fedora40"
-alma_container:   "ghcr.io/gemc/g4install:11.4.0-almalinux9.4"
-debian_container: "ghcr.io/gemc/g4install:11.4.0-debian-12"
-archlinux_container: "ghcr.io/gemc/g4install:11.4.0-archlinux-latest"
+# ── Versions: single source of truth ──────────────────────────────────────
+# Edit the three numbers below to update every page and every container tag.
+# _config.yml has no Liquid, so the pages compose the display strings and the
+# container image names (registry:version-distro) from these values.
+g4_version:       "11.4.2"   # current default release, used across the site
+g4_previous:      "11.4.1"   # previous release still supported
+tutorial_version: "11.3.2"   # version targeted by the tutorial course
+
+# Container registry and per-distro image tags. The pages prepend g4_version,
+# e.g. ghcr.io/gemc/g4install:11.4.2-ubuntu-26.04
+container_registry: "ghcr.io/gemc/g4install"
+containers:
+  - "ubuntu-26.04"
+  - "fedora-44"
+  - "almalinux-10"
+  - "debian-13"
+  - "archlinux-latest"
+
+# Accessible in templates as {{ site.supported_platforms }}
+supported_platforms:  "<b><i>Ubuntu 26.04 - Ubuntu 24.04 - Fedora 44 - AlmaLinux 9.4 - Almalinux 10 - Debian 13 - Archlinux</i></b>"

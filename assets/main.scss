@@ -41,6 +41,16 @@ table td {
   background: #f8fafa;
 }
 
+// home-page tiles: identical box for every thumbnail regardless of the
+// source image aspect ratio (object-fit avoids stretching or cropping text)
+.home-tile {
+  width: 600px;
+  height: 450px;
+  max-width: 100%;
+  object-fit: contain;
+  border: 0;
+}
+
 // remove footer altogether
 footer {
   display: none;

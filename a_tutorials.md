@@ -8,7 +8,7 @@ permalink: /tutorials/
 
 We developed a series of tutorials to help you get started with Geant4. 
 
-The lectures cover all aspects of the toolkit of Geant4 version {{ site.latestg4}}, from 
+The lectures cover all aspects of the toolkit of Geant4 version <b><i>{{ site.tutorial_version }}</i></b>, from 
 basic installation through advanced topics including multithreading and 
 variance reduction options, and is interspersed with hands-on sessions that 
 build a progressively more complex application extensible to real use. 
