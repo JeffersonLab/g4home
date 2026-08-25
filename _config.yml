@@ -11,7 +11,7 @@
 # Site settings
 # These are used to personalize your new site. If you look in the HTML files,
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable giyou would like, and they will be accessible
+# You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
 title: g4home
@@ -21,7 +21,7 @@ email: ungaro@jlab.org
 description: >- # this means to ignore newlines until "baseurl:"
   Geant4 Support @ Jefferson Lab: Installations, Support, Tutorials, and more.
 baseurl: /g4home # the subpath of your site, e.g. /blog - this is important because of the file feed.xml
-url: "https://jeffersonlab.github.io/g4home/" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://jeffersonlab.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 twitter_username: maurizio_ungaro
 github_username:  maureeungaro
@@ -68,4 +68,6 @@ containers:
   - "archlinux-latest"
 
 # Accessible in templates as {{ site.supported_platforms }}
-supported_platforms:  "<b><i>Ubuntu 26.04 - Ubuntu 24.04 - Fedora 44 - AlmaLinux 9.4 - Almalinux 10 - Debian 13 - Archlinux</i></b>"
+supported_platforms: >-
+  <b><i>Ubuntu 26.04 - Ubuntu 24.04 - Fedora 44 - AlmaLinux 9.4 - Almalinux 10 -
+  Debian 13 - Archlinux</i></b>
