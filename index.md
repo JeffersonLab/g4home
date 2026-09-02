@@ -4,7 +4,7 @@
 
 layout: home
 
-tutorial: "<a href=\"/g4home/tutorials\"><img class=\"home-tile\" src=\"assets/images/tutorial.png\" alt=\"Geant4 Tutorials\"/></a><br/>
+tutorial: "<a href=\"https://www.jlab.org/conference/Geant4school2026\"><img class=\"home-tile\" src=\"assets/images/tutorial.png\" alt=\"Geant4 Tutorials\"/></a><br/>
 <a href=\"/g4home/tutorials\">Geant4 Tutorials</a><br/>  "
 
 use: "<a href=\"/g4home/use\"><img class=\"home-tile\" src=\"assets/images/ifarm.png\" alt=\"Use Geant4\"/></a><br/>
