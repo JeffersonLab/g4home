@@ -69,5 +69,5 @@ containers:
 
 # Accessible in templates as {{ site.supported_platforms }}
 supported_platforms: >-
-  <b><i>Ubuntu 26.04 - Ubuntu 24.04 - Fedora 44 - AlmaLinux 9.4 - Almalinux 10 -
-  Debian 13 - Archlinux</i></b>
+  <b><i>Ubuntu 26.04 - Ubuntu 24.04 - Fedora 44 - AlmaLinux 9.4 - AlmaLinux 10 -
+  Debian 13 - Arch Linux - macOS 26 (Apple Silicon)</i></b>
