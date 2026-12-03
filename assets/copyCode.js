@@ -1,29 +1,24 @@
-var codeBlocks = document.querySelectorAll('pre.highlight ');
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('div.highlight').forEach(block => {
+    if (block.dataset.copyBtn) return;
+    block.dataset.copyBtn = 'true';
 
-// print codeBlocks with hello world
-console.log('hello world 0');
+    const button = document.createElement('button');
+    button.className = 'copy-btn';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Copy code to clipboard');
+    button.textContent = 'Copy';
+    block.appendChild(button);
 
-codeBlocks.forEach(function (codeBlock) {
-
-		var copyButton = document.createElement('button');
-		copyButton.className = 'copy';
-		copyButton.type = 'button';
-		copyButton.ariaLabel = 'Copy code to clipboard';
-		copyButton.innerText = 'COPY';
-
-		codeBlock.append(copyButton);
-		console.log(codeBlock.innerHTML);
-
-		copyButton.addEventListener('click', function () {
-			var code = codeBlock.querySelector('code').innerText.trim();
-			window.navigator.clipboard.writeText(code);
-
-			copyButton.innerText = 'COPIED';
-			var fourSeconds = 4000;
-
-			setTimeout(function () {
-				copyButton.innerText = 'COPY';
-			}, fourSeconds);
-		});
-	}
-);
+    button.addEventListener('click', async () => {
+      try {
+        const code = block.querySelector('code').innerText.trim();
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 3000);
+    });
+  });
+});

@@ -1,48 +1,189 @@
 ---
 ---
 
+@import "minima", "minima/syntax-highlighting";
 
-@import "minima",
-"minima/syntax-highlighting";
+// Shared typography and colors from the personal home page.
+:root {
+  --font-sans: Avenir, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-mono);
+  --page-bg: #ffffff;
+  --text: #24292f;
+  --muted: #6b7280;
+  --link: #00419b;
+  --link-hover: #552de4;
+  --border: #e5e7eb;
+  --header-bg: rgba(253, 253, 253, 0.92);
+  --header-h: 60px;
+  --sticky-offset: calc(var(--header-h) + 20px);
+  --table-head: #f3f4f6;
+  --table-row-alt: #f6f8fa;
+  --code-bg: #f7f7f8;
+  --code-border: #e6e6e9;
+  --code-text: #24292e;
+  --inline-code-bg: #f6f7f7;
+  --info-bg: #e7f3fe;
+}
 
-.wrapper {
-  min-width: 70%;
+html,
+body {
+  background: var(--page-bg);
+  color: var(--text);
 }
 
 body {
-  font-family: Avenir, -apple-system, BlinkMacSystemFont, segoe ui, Roboto, helvetica neue, Arial, noto sans, sans-serif, apple color emoji, segoe ui emoji, segoe ui symbol, noto color emoji;
-  font-size: 1.3rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.2em;
+  line-height: 1.6;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums tabular-nums;
   text-rendering: optimizeLegibility;
-  //min-width: 800px;
-  margin: 0px;
-  width: 100vw;
-  height: 100vh;
-  overflow: auto;
+  tab-size: 4;
 }
 
-
-table th {
-  background-color: #fdfdfd;
-  border: 0px solid #fdfdfd;
-  border-bottom-color: #fdfdfd;
+.wrapper {
+  max-width: 1120px;
 }
 
-table td {
-  border: 0px solid #fdfdfd;
-  background-color: #fdfdfd;
+footer {
+  display: none;
+}
+
+// Match the home page's fixed header and keep TOC targets visible beneath it.
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  min-height: var(--header-h);
+  border-top: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  backdrop-filter: saturate(180%) blur(8px);
+}
+
+.page-content {
+  padding: var(--sticky-offset) 0 40px;
+}
+
+:where(h1, h2, h3, h4, h5, h6, [id]) {
+  scroll-margin-top: var(--sticky-offset);
+}
+
+.site-title,
+.site-title:visited,
+.site-nav .page-link {
+  color: var(--text);
+}
+
+.site-nav .menu-icon > svg path {
+  fill: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  margin: 0.67em 0;
+  font-size: 2em;
+}
+
+h2 {
+  margin: 24px 0 16px;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.5em;
+}
+
+h3 {
+  margin: 20px 0 12px;
+  font-size: 1.25em;
+}
+
+a:link,
+a:visited,
+a:active {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: none;
+}
+
+// Native disclosure markers and keyboard controls remain available.
+details {
+  margin: 16px 0;
+}
+
+summary {
+  color: var(--text);
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--link);
+}
+
+details[open] > summary {
+  margin-bottom: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+// README-style tables, with the home-page tile table kept as a separate layout.
+table:not(.alternate) {
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+}
+
+table:not(.alternate) th,
+table:not(.alternate) td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+table:not(.alternate) thead th {
+  background: var(--table-head);
+}
+
+table:not(.alternate) tbody tr:nth-child(even) td {
+  background: var(--table-row-alt);
 }
 
 .alternate td {
-  border: 0px solid #888;
+  border: none;
+  background: var(--page-bg);
 }
 
 .alternate tr:nth-child(odd) td {
-  border: 0px solid #888;
-  background: #f8fafa;
+  background: var(--table-row-alt);
 }
 
-// home-page tiles: identical box for every thumbnail regardless of the
-// source image aspect ratio (object-fit avoids stretching or cropping text)
 .home-tile {
   width: 600px;
   height: 450px;
@@ -51,164 +192,153 @@ table td {
   border: 0;
 }
 
-// remove footer altogether
-footer {
-  display: none;
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
 }
 
-
-//.footer-col-1 {
-//  font-size: 20px;
-//}
-//
-//.footer-col-2 {
-//  font-size: 20px;
-//}
-//
-//.footer-col-3 {
-//  font-size: 20px;
-//}
-
-a:link {
-  color: #1f8572;
+code {
+  padding: 0.15em 0.35em;
+  border: none;
+  border-radius: 4px;
+  background: var(--inline-code-bg);
 }
 
-/* visited link */
-a:visited {
-  color: #1f8572;
+// Put the panel and copy button on the outer Rouge container to avoid nested boxes.
+div.highlighter-rouge > div.highlight,
+div.highlight,
+pre:not(.highlight) {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 1rem 4.5rem 1rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-size: 0.95em;
+  line-height: 1.45;
 }
 
-/* mouse over link */
-a:hover {
-  color: #099f71;
-  text-decoration: none;
+div.highlight > pre.highlight,
+div.highlight pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
 }
 
-/* selected link */
-a:active {
-  color: #1f8572;
+pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: inherit;
 }
 
-// specific to the page navigation
-a.site-title:hover {
-  color: #099f71;
-  background-color: #fdfdfd;
+.highlight * {
+  background: transparent;
 }
 
-a.page-link:hover {
-  color: #099f71;
-  background-color: #fdfdfd;
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
-// colored band across the page
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  border-color: var(--code-border);
+  background: var(--table-head);
+  color: var(--text);
+}
+
+.info {
+  padding: 16px 20px;
+  border-left: 4px solid var(--link);
+  border-radius: 8px;
+  background: var(--info-bg);
+}
+
 .colored_band {
-  box-shadow: inset 0 0 0 1000px rgba(240, 240, 240, 0.65);
-  //border: 2px solid #777;
-  padding-left: 30%;
-  padding-right: 12%;
-  margin-left: -30%;
-  margin-right: -12%;
+  padding: 1rem;
+  background: var(--table-row-alt);
 }
 
-// icon should be 60px
 .zoomIcon {
-  //padding: 50px;
-  background-color: transparent;
-  transition: transform .1s; /* Animation */
   width: 40px;
   height: 40px;
   margin: 0 auto;
+  transition: transform 0.1s;
 }
 
 .zoomIcon:hover {
-  transform: scale(1.2); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+  transform: scale(1.2);
 }
 
-img:hover {
-  background-color: #ececec;
-  outline: 5px solid #888888;
-}
-
-button:focus {
-  color: #00419b;
-  outline: 2px solid #2a7ae2;
-}
-
-input[type="file"] {
-  font-size: 32px;
-  color: #b8b8b8;
-  border: 1px solid #b8b8b8;
-}
-
-input[type="file"]:hover {
-  color: #00419b;
-  border: 1px solid #00419b;
-}
-
-.language-sh code::before {
-  content: '$';
-  margin-right: 1rem;
-  color: #f8f8f2;
-}
-
-
-pre.highlight {
-
-  padding: 8px 12px;
-  position: relative;
-
-  // override skeleton styles
-  > code {
-	border: 0;
-	overflow-x: auto;
-	padding-right: 0;
-	padding-left: 0;
+@media (max-width: 760px) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
-  &.highlight {
-	border-left: 15px solid #35383c;
-	color: #c1c2c3;
-	overflow: auto;
-	white-space: pre;
-	word-wrap: normal;
-
-	&, code {
-	  background-color: #222;
-	  font-size: 18px;
-	}
-  }
-
-  // show copy button when hovering over code block
-  &:hover > button {
-	opacity: 1;
-  }
-
-  // copy code to clipboard
-  button {
-	font-size: 1.0rem;
-	background: #222;
-	color: darken(#eee, 15%);
-	opacity: 0;
-	position: absolute;
-	right: 1.0rem;
-	top: 1.0rem;
-	padding: 8px;
-	transition: all 0.2s ease-out;
-	border-color: #eee;
-
-	&:active,
-	&:focus,
-	&:hover {
-	  border-color: #eee;
-	  color: #eee;
-	  opacity: 1;
-	}
+  .home-tile {
+    height: auto;
   }
 }
 
+@media (max-width: 600px) {
+  body {
+    font-size: 1em;
+  }
 
-.info {
-  background-color: #e7f3fe;
-  border-left: 6px solid #2196F3;
-  padding: 20px;
+  .site-nav {
+    border-color: var(--border);
+    background: var(--page-bg);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0f1117;
+    --text: #e6e8eb;
+    --muted: #a9b1bd;
+    --link: #8ab4ff;
+    --link-hover: #c4d7ff;
+    --border: #303746;
+    --header-bg: rgba(18, 20, 27, 0.94);
+    --table-head: #222936;
+    --table-row-alt: #161b22;
+    --code-bg: #161b22;
+    --code-border: #30363d;
+    --code-text: #e6edf3;
+    --inline-code-bg: #222936;
+    --info-bg: #161b22;
+  }
+
+  // Minima's Rouge palette targets light backgrounds; keep code readable in dark mode.
+  .highlight,
+  .highlight span[class] {
+    color: var(--code-text);
+  }
+
+  .highlight span.c,
+  .highlight span.c1,
+  .highlight span.cm {
+    color: var(--muted);
+  }
 }
