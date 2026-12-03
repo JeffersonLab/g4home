@@ -51,15 +51,21 @@ different aspect ratios share an identical box without stretching or cropping.
 
 ## Building locally
 
-The system Ruby is too old; use Ruby 3.4.1:
+Use Ruby 4.0.10, pinned in `.ruby-version` for both local builds and CI. The macOS system Ruby is too old.
+On this Mac, select Ruby with `chruby` so its interpreter and gem paths stay together:
 
 ```shell
-export PATH="$HOME/.rubies/ruby-3.4.1/bin:$HOME/.gem/ruby/3.4.1/bin:$PATH"
+source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
+chruby "$(cat .ruby-version)"
+ruby --version
+bundle check                 # run bundle install if dependencies are missing
 bundle exec jekyll build      # output in _site/
 bundle exec jekyll serve      # local preview
 ```
 
-CI builds and deploys via `.github/workflows/jekyll.yml`.
+Changing `PATH` alone can leave `GEM_HOME` or `GEM_PATH` pointing at gems built for another Ruby version.
+Avoid sourcing the full `.zshrc` in a non-interactive shell; initialize `chruby` directly as shown above.
+CI builds and deploys via `.github/workflows/jekyll.yml`, which reads `.ruby-version` automatically.
 
 ## Conventions
 
