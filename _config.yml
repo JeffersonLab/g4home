@@ -53,16 +53,18 @@ exclude:
 # Edit the three numbers below to update every page and every container tag.
 # _config.yml has no Liquid, so the pages compose the display strings and the
 # container image names (registry:version-distro) from these values.
-g4_version:       "11.4.2"   # current default release, used across the site
-g4_previous:      "11.4.1"   # previous release still supported
-tutorial_version: "11.3.2"   # version targeted by the tutorial course
+g4_version:       "11.5.0"   # current default release, used across the site
+g4_previous:      "11.4.3"   # previous release still supported
+tutorial_version: "11.5.0"   # version targeted by the tutorial course
 
 # Container registry and per-distro image tags. The pages prepend g4_version,
-# e.g. ghcr.io/gemc/g4install:11.4.2-ubuntu-26.04
+# e.g. ghcr.io/gemc/g4install:11.5.0-ubuntu-26.04
 container_registry: "ghcr.io/gemc/g4install"
 containers:
+  - "ubuntu-24.04"
   - "ubuntu-26.04"
   - "fedora-44"
+  - "almalinux-9.4"
   - "almalinux-10"
   - "debian-13"
   - "archlinux-latest"
